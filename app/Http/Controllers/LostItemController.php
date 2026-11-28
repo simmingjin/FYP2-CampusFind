@@ -93,10 +93,12 @@ class LostItemController extends Controller
      * Display the specified resource.
      */
     public function show(LostItem $lostItem)
-    {
-        //
-    }
-
+{
+    return view(
+        'lost_items.show',
+        compact('lostItem')
+    );
+}
     /**
      * Show the form for editing the specified resource.
      */

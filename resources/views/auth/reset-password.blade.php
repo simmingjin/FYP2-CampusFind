@@ -1,4 +1,7 @@
 <x-guest-layout>
+    @section('title', 'Reset Password')
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+    <title>@yield('title')</title>
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 

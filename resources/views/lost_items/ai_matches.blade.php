@@ -9,8 +9,10 @@
 </head>
 
 <body class="bg-green-50 p-6 md:p-10">
+    
 
     <div class="max-w-5xl mx-auto">
+        @include('components.back-button')
 
         <h1 class="text-3xl font-bold mb-3">
             AI Image Matching

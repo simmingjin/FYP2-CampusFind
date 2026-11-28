@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\AccountSwitchController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
@@ -54,6 +55,22 @@ Route::middleware('auth')->group(function () {
     Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
 
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
+
+    Route::post('/switch-account', [AccountSwitchController::class, 'switch'])
+    ->middleware('throttle:5,1')
+    ->name('account.switch');
+
+    Route::get('/switch-account/validate-remembered',
+    [AccountSwitchController::class, 'validateRemembered'])
+    ->middleware('throttle:30,1')
+    ->name('account.switch.validate');
+
+    Route::post('/switch-account/add', [
+    AccountSwitchController::class,
+    'add'
+])
+    ->middleware('throttle:5,1')
+    ->name('account.add');
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');

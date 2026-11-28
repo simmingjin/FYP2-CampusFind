@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html>
+    @section('title', 'Edit Found Item')
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
 <head>
-    <title>Edit Found Item</title>
+    <title>@yield('title')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body class="bg-green-50 p-10">
+    
+    @include('components.back-button')
 
     <h1 class="text-3xl font-bold mb-6">
         Edit Found Item
@@ -41,21 +45,48 @@
                       class="border p-2 w-full">{{ $foundItem->description }}</textarea>
         </div>
 
-        <div class="mb-4">
-            <label>Location</label>
+       
+<div class="mb-4">
+    <label class="block font-semibold mb-2">
+        Location
+    </label>
 
-            <input type="text"
-                   name="location"
-                   value="{{ $foundItem->location }}"
-                   class="border p-2 w-full">
-        </div>
+    <select name="location"
+            class="border p-2 w-full rounded"
+            required>
+
+        <option value="">-- Select Campus Location --</option>
+
+        <option value="Library" {{ $foundItem->location == 'Library' ? 'selected' : '' }}>Library</option>
+        <option value="Main Building" {{ $foundItem->location == 'Main Building' ? 'selected' : '' }}>Main Building</option>
+        <option value="IEB Building" {{ $foundItem->location == 'IEB Building' ? 'selected' : '' }}>IEB Building</option>
+        <option value="Computer Lab" {{ $foundItem->location == 'Computer Lab' ? 'selected' : '' }}>Computer Lab</option>
+        <option value="Lecturer Hostel" {{ $foundItem->location == 'Lecturer Hostel' ? 'selected' : '' }}>Lecturer Hostel</option>
+        <option value="Canteen" {{ $foundItem->location == 'Canteen' ? 'selected' : '' }}>Canteen</option>
+        <option value="Car Park B" {{ $foundItem->location == 'Car Park B' ? 'selected' : '' }}>Car Park B</option>
+        <option value="Car Park C" {{ $foundItem->location == 'Car Park C' ? 'selected' : '' }}>Car Park C</option>
+        <option value="TCM Building" {{ $foundItem->location == 'TCM Building' ? 'selected' : '' }}>TCM Building</option>
+        <option value="Multi-Purpose Hall" {{ $foundItem->location == 'Multi-Purpose Hall' ? 'selected' : '' }}>Multi-Purpose Hall</option>
+        <option value="Student Hostel" {{ $foundItem->location == 'Student Hostel' ? 'selected' : '' }}>Student Hostel</option>
+        <option value="Field" {{ $foundItem->location == 'Field' ? 'selected' : '' }}>Field</option>
+        <option value="Garden" {{ $foundItem->location == 'Garden' ? 'selected' : '' }}>Garden</option>
+        <option value="Sport Facilities" {{ $foundItem->location == 'Sport Facilities' ? 'selected' : '' }}>Sport Facilities</option>
+
+    </select>
+</div>
+
 
 <div class="mb-4">
 
-    <label>Storage Location</label>
+    <label class="block font-semibold mb-2">
+        Storage Location
+    </label>
 
     <select name="storage_location"
-            class="border p-2 w-full">
+            class="border p-2 w-full rounded"
+            required>
+
+        <option value="">-- Select Storage Location --</option>
 
         <option value="Security Office"
             {{ $foundItem->storage_location == 'Security Office' ? 'selected' : '' }}>
@@ -67,21 +98,25 @@
             Library Counter
         </option>
 
-        <option value="Student Affairs Office"
-            {{ $foundItem->storage_location == 'Student Affairs Office' ? 'selected' : '' }}>
-            Student Affairs Office
+        <option value="AGO"
+            {{ $foundItem->storage_location == 'AGO' ? 'selected' : '' }}>
+            AGO (Asset Management and General Affairs Office)
         </option>
 
     </select>
 
 </div>
+
         <div class="mb-4">
             <label>Found Date</label>
 
-            <input type="date"
-                   name="found_date"
-                   value="{{ $foundItem->found_date }}"
-                   class="border p-2 w-full">
+           <input
+            type="date"
+            name="found_date"
+            value="{{ old('found_date', isset($foundItem) ? $foundItem->found_date : '') }}"
+            max="{{ date('Y-m-d') }}"
+            required
+>
         </div>
 
         <button type="submit"

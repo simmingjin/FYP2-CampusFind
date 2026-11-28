@@ -52,4 +52,10 @@ public function claims()
     return $this->hasMany(\App\Models\Claim::class);
 }
 
+public function notifications()
+{
+    return $this->hasMany(\App\Models\Notification::class);
 }
+
+}
+

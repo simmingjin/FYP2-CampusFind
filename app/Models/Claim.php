@@ -43,4 +43,10 @@ class Claim extends Model
             'reviewed_by'
         );
     }
+
+    public function qrCode()
+    {
+    return $this->hasOne(QRCode::class);
+    }
+
 }

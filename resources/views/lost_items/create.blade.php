@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html>
+    @section('title', 'Report Lost Item')
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
 <head>
-    <title>Report Lost Item</title>
+    <title>@yield('title') </title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body class="bg-green-50 p-10">
+
+@include('components.back-button')
 
 <h1 class="text-3xl font-bold mb-6">
     Report Lost Item
@@ -52,42 +56,49 @@
               class="border p-2 w-full mb-3"
               required></textarea>
 
-    <div class="mb-4">
+   
+<div class="mb-4">
 
-        <label class="block font-semibold mb-2">
-            Location
-        </label>
+    <label class="block font-semibold mb-2">
+        Location
+    </label>
 
-        <select name="location"
-                class="border p-2 w-full rounded"
-                required>
+    <select name="location"
+            class="border p-2 w-full rounded"
+            required>
 
-            <option value="">-- Select Location --</option>
+        <option value="">-- Select Campus Location --</option>
 
-            <option value="Library">Library</option>
-            <option value="Main Building">Main Building</option>
-            <option value="IEB Classroom">IEB Classroom</option>
-            <option value="Computer Lab">Computer Lab</option>
-            <option value="Lecture Hall">Lecture Hall</option>
-            <option value="Cafeteria">Cafeteria</option>
-            <option value="Parking Area">Parking Area</option>
+        <option value="Library">Library</option>
+        <option value="Main Building">Main Building</option>
+        <option value="IEB Building">IEB Building</option>
+        <option value="Computer Lab">Computer Lab</option>
+        <option value="Lecturer Hostel">Lecturer Hostel</option>
+        <option value="Canteen">Canteen</option>
+        <option value="Car Park B">Car Park B</option>
+        <option value="Car Park C">Car Park C</option>
+        <option value="TCM Building">TCM Building</option>
+        <option value="Multi-Purpose Hall">Multi-Purpose Hall</option>
+        <option value="Student Hostel">Student Hostel</option>
+        <option value="Field">Field</option>
+        <option value="Garden">Garden</option>
+        <option value="Sport Facilities">Sport Facilities</option>
 
-        </select>
+    </select>
 
-    </div>
+</div>
 
     <div class="mb-4">
 
         <label class="block font-semibold mb-2">
             Lost Item Date
         </label>
-
-        <input type="date"
-               name="lost_date"
-               max="{{ date('Y-m-d') }}"
-               class="border p-2 w-full rounded"
-               required>
-
+          <input
+            type="date"
+            name="lost_date"
+            value="{{ old('lost_date', isset($lostItem) ? $lostItem->lost_date : '') }}"
+            max="{{ date('Y-m-d') }}"
+            required>
     </div>
 
     <div class="mb-4">
@@ -100,7 +111,8 @@
                name="image"
                accept="image/*"
                capture="environment"
-               class="border p-2 w-full">
+               class="border p-2 w-full"
+               required>
 
     </div>
 
