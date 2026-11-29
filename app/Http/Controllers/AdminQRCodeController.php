@@ -77,6 +77,7 @@ class AdminQRCodeController extends Controller
         ]);
     }
 
+
 /**
  * Confirm that the student has collected the item.
  */
@@ -115,9 +116,27 @@ public function confirmCollection(Request $request)
             ];
         }
 
+        // Get and lock the related Found Item.
+        $foundItem = $claim->foundItem()
+            ->lockForUpdate()
+            ->first();
+
+        if (!$foundItem) {
+            return [
+                'status' => 404,
+                'message' => 'Found Item record not found.',
+            ];
+        }
+
+        // Update QR Code collection status.
         $qrCode->update([
             'collection_status' => 'collected',
             'collected_at' => now(),
+        ]);
+
+        // Update Found Item status.
+        $foundItem->update([
+            'status' => 'collected',
         ]);
 
         return [

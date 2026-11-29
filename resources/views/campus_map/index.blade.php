@@ -107,15 +107,16 @@
 
                 @if ($item['x'] !== null && $item['y'] !== null)
 
-                  <div
-                    class="absolute z-10 map-marker"
-                    data-location="{{ $item['location'] }}"
-                    style="
-                    left: {{ $item['x'] }}%;
-                    top: {{ $item['y'] }}%;
-                    margin-left: {{ $item['location'] === 'Main Building' ? '-12px' : '0px' }};
-                    transform: translate(-50%, -50%); "
-                >
+                        <div
+                        class="absolute z-10 map-marker"
+                        data-location="{{ $item['location'] }}"
+                        data-type="lost"
+                        style="
+                            left: {{ $item['x'] }}%;
+                            top: {{ $item['y'] }}%;
+                            transform: translate(-50%, -50%);
+                        "
+                    >
                         <button
                             type="button"
                             onclick="toggleMarker('lost-{{ $item['id'] }}')"
@@ -173,16 +174,16 @@
 
                 @if ($item['x'] !== null && $item['y'] !== null)
 
-                    <div
-                     class="absolute z-10 map-marker"
-                     data-location="{{ $item['location'] }}"
-                     style="
-                       left: {{ $item['x'] }}%;
-                       top: {{ $item['y'] }}%;
-                       margin-left: {{ $item['location'] === 'Main Building' ? '12px' : '0px' }};
-                       transform: translate(-50%, -50%);"
-                      > 
-
+                <div
+                class="absolute z-10 map-marker"
+                data-location="{{ $item['location'] }}"
+                data-type="found"
+                style="
+                    left: {{ $item['x'] }}%;
+                    top: {{ $item['y'] }}%;
+                    transform: translate(-50%, -50%);
+                "
+            >
                         <button
                             type="button"
                             onclick="toggleMarker('found-{{ $item['id'] }}')"
@@ -280,6 +281,60 @@ function toggleMarker(id) {
         selectedPopup.classList.toggle('hidden');
     }
 }
+
+
+/**
+ * Automatically separate overlapping Lost and Found markers.
+ * Markers at the same campus location are arranged in a circle.
+ */
+function arrangeMapMarkers() {
+
+    const markers = document.querySelectorAll('.map-marker');
+    const locationGroups = {};
+
+    markers.forEach(function(marker) {
+
+        const location = marker.dataset.location;
+
+        if (!locationGroups[location]) {
+            locationGroups[location] = [];
+        }
+
+        locationGroups[location].push(marker);
+    });
+
+    Object.values(locationGroups).forEach(function(group) {
+
+        const total = group.length;
+
+        group.forEach(function(marker, index) {
+
+            if (total === 1) {
+                marker.style.translate = '0px 0px';
+                return;
+            }
+
+            // Arrange markers around their original location.
+            const angle = (2 * Math.PI * index / total)
+                - Math.PI / 2;
+
+            const radius = total <= 4 ? 24 : 30;
+
+            const offsetX = Math.cos(angle) * radius;
+            const offsetY = Math.sin(angle) * radius;
+
+            marker.style.translate =
+                `${offsetX}px ${offsetY}px`;
+        });
+
+    });
+}
+
+// Run after all markers have been rendered.
+document.addEventListener('DOMContentLoaded', function() {
+    arrangeMapMarkers();
+});
+
 
 
 function filterMapMarkers() {

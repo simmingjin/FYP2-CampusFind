@@ -46,7 +46,8 @@ class CampusMapController extends Controller
                 ];
             });
 
-        $foundItems = FoundItem::whereNotNull('location')
+            $foundItems = FoundItem::whereNotNull('location')
+            ->where('status', 'available')
             ->latest()
             ->get()
             ->map(function ($item) use ($locations) {

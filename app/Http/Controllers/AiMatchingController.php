@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\LostItem;
 use App\Models\FoundItem;
+use App\Models\Claim;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
@@ -28,8 +29,19 @@ class AiMatchingController extends Controller
             );
         }
 
-        // Get up to 10 found items with existing images.
+        
+        // Get IDs of Found Items that have already been collected.
+        $collectedFoundItemIds = Claim::whereHas(
+            'qrCode',
+            function ($query) {
+                $query->where('collection_status', 'collected');
+            }
+        )->select('found_item_id');
+
+        // Get only available Found Items with existing images.
+        // Already collected items will not be sent to the AI service.
         $foundItems = FoundItem::whereNotNull('image')
+            ->whereNotIn('id', $collectedFoundItemIds)
             ->latest()
             ->take(50)
             ->get()
@@ -39,6 +51,7 @@ class AiMatchingController extends Controller
             })
             ->take(10)
             ->values();
+
 
         if ($foundItems->isEmpty()) {
             $error = 'No found items with accessible images are available.';
