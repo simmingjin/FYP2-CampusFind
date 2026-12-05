@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\File;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Automatically create Laravel storage link on Azure
+        if (app()->environment('production')) {
+
+            $publicStorage = public_path('storage');
+            $storagePath = storage_path('app/public');
+
+            if (
+                !file_exists($publicStorage) &&
+                File::isDirectory($storagePath)
+            ) {
+                File::link($storagePath, $publicStorage);
+            }
+        }
     }
 }
