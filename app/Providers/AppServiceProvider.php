@@ -4,35 +4,54 @@ namespace App\Providers;
 
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\File;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // Automatically create Laravel storage link on Azure
-        if (app()->environment('production')) {
+        if (!app()->environment('production')) {
+            return;
+        }
 
-            $publicStorage = public_path('storage');
-            $storagePath = storage_path('app/public');
+        $publicStorage = public_path('storage');
+        $storagePath = storage_path('app/public');
 
-            if (
-                !file_exists($publicStorage) &&
-                File::isDirectory($storagePath)
-            ) {
-                File::link($storagePath, $publicStorage);
+        if (!is_dir($storagePath)) {
+            return;
+        }
+
+        // Do nothing if the correct symbolic link already exists.
+        if (is_link($publicStorage)) {
+            return;
+        }
+
+        // Remove the deployment-created empty directory
+        // only when it contains nothing except .gitignore.
+        if (is_dir($publicStorage)) {
+            $contents = array_diff(
+                scandir($publicStorage),
+                ['.', '..']
+            );
+
+            if ($contents === ['.gitignore']) {
+                unlink($publicStorage . '/.gitignore');
+                rmdir($publicStorage);
+            } else {
+                logger()->warning(
+                    'Cannot create storage link: public/storage is not empty.'
+                );
+                return;
             }
+        }
+
+        // Create the symbolic link.
+        if (!file_exists($publicStorage)) {
+            symlink($storagePath, $publicStorage);
         }
     }
 }
