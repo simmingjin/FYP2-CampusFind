@@ -1,0 +1,99 @@
+
+name: Build and Deploy CampusFind to Azure
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout CampusFind
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, bcmath, pdo_mysql, gd, zip, curl, fileinfo
+          tools: composer:v2
+
+      - name: Install Composer dependencies
+        run: |
+          composer validate --no-check-publish
+          composer install \
+            --no-dev \
+            --prefer-dist \
+            --no-interaction \
+            --no-progress \
+            --optimize-autoloader
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install NPM dependencies
+        run: npm ci
+
+      - name: Build Vite assets
+        run: npm run build
+
+      - name: Verify Laravel deployment files
+        run: |
+          test -f artisan
+          test -f public/index.php
+          test -f public/build/manifest.json
+          test -f vendor/autoload.php
+
+      - name: Create deployment package
+        run: |
+          zip -r campusfind.zip . \
+            -x './.git/*' \
+               './.github/*' \
+               './node_modules/*' \
+               './tests/*' \
+               './.env' \
+               './.env.*'
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: campusfind-package
+          path: campusfind.zip
+          if-no-files-found: error
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Download deployment package
+        uses: actions/download-artifact@v4
+        with:
+          name: campusfind-package
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy CampusFind
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: campusfind-web
+          package: campusfind.zip
