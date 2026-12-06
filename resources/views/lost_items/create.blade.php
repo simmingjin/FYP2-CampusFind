@@ -1,129 +1,297 @@
+
 <!DOCTYPE html>
-<html>
-    @section('title', 'Report Lost Item')
-    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+<html lang="en">
+
 <head>
-    <title>@yield('title') </title>
+    @section('title', 'Report Lost Item')
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@yield('title')</title>
+
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
 </head>
 
-<body class="bg-green-50 p-10">
+<body class="min-h-screen bg-green-50 px-4 py-6 sm:px-6 sm:py-10">
 
-@include('components.back-button')
+    <div class="mx-auto w-full max-w-5xl">
 
-<h1 class="text-3xl font-bold mb-6">
-    Report Lost Item
-</h1>
+        @include('components.back-button')
 
- <form action="{{ route('lost-items.store') }}"
-      method="POST"
-      enctype="multipart/form-data">
+        <div class="mx-auto mt-8 w-full max-w-3xl lg:mt-4">
 
-    @csrf
+            {{-- Page Title --}}
+            <h1 class="mb-6 text-2xl font-bold sm:text-3xl lg:mb-4">
+                Report Lost Item
+            </h1>
 
-    <input type="text"
-           name="item_name"
-           placeholder="Item Name"
-           class="border p-2 w-full mb-3"
-           required>
+            {{-- Validation Errors --}}
+            @if($errors->any())
+                <div class="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+                    <p class="mb-2 font-semibold">
+                        Please check the following:
+                    </p>
 
-    <div class="mb-4">
+                    @foreach($errors->all() as $error)
+                        <p class="text-sm">{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
 
-        <label class="block font-semibold mb-2">
-            Category
-        </label>
+            {{-- Lost Item Form --}}
+            <form
+                action="{{ route('lost-items.store') }}"
+                method="POST"
+                enctype="multipart/form-data"
+                class="rounded-2xl bg-white p-4 shadow-sm sm:p-6 lg:p-5"
+            >
 
-        <select name="category"
-                class="border p-2 w-full rounded"
-                required>
+                @csrf
 
-            <option value="">-- Select Category --</option>
-            <option value="Electronics">Electronics</option>
-            <option value="Books">Books</option>
-            <option value="Stationery">Stationery</option>
-            <option value="Clothing">Clothing</option>
-            <option value="Wallet">Wallet</option>
-            <option value="Keys">Keys</option>
-            <option value="Student Card">Student Card</option>
-            <option value="Others">Others</option>
+                {{-- Item Name --}}
+                <div class="mb-4 lg:mb-3">
+                    <label class="mb-2 block font-semibold">
+                        Item Name
+                    </label>
 
-        </select>
+                    <input
+                        type="text"
+                        name="item_name"
+                        value="{{ old('item_name') }}"
+                        placeholder="Item Name"
+                        class="w-full rounded-lg border p-3 lg:py-2.5"
+                        required
+                    >
+                </div>
+
+                {{-- Category --}}
+                <div class="mb-4 lg:mb-3">
+                    <label class="mb-2 block font-semibold">
+                        Category
+                    </label>
+
+                    <select
+                        name="category"
+                        class="w-full rounded-lg border p-3 lg:py-2.5"
+                        required
+                    >
+                        <option value="">-- Select Category --</option>
+
+                        @foreach([
+                            'Electronics',
+                            'Books',
+                            'Stationery',
+                            'Clothing',
+                            'Wallet',
+                            'Keys',
+                            'Student Card',
+                            'Others'
+                        ] as $category)
+
+                            <option value="{{ $category }}"
+                                {{ old('category') === $category ? 'selected' : '' }}>
+                                {{ $category }}
+                            </option>
+
+                        @endforeach
+
+                    </select>
+                </div>
+
+                {{-- Description --}}
+                <div class="mb-4 lg:mb-3">
+                    <label class="mb-2 block font-semibold">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        placeholder="Description"
+                        rows="4"
+                        class="w-full rounded-lg border p-3 lg:py-2.5"
+                        required
+                    >{{ old('description') }}</textarea>
+                </div>
+
+                {{-- Campus Location --}}
+                <div class="mb-4 lg:mb-3">
+                    <label class="mb-2 block font-semibold">
+                        Location
+                    </label>
+
+                    <select
+                        name="location"
+                        class="w-full rounded-lg border p-3 lg:py-2.5"
+                        required
+                    >
+                        <option value="">-- Select Campus Location --</option>
+
+                        @foreach([
+                            'Library',
+                            'Main Building',
+                            'IEB Building',
+                            'Computer Lab',
+                            'Lecturer Hostel',
+                            'Canteen',
+                            'Car Park B',
+                            'Car Park C',
+                            'TCM Building',
+                            'Multi-Purpose Hall',
+                            'Student Hostel',
+                            'Field',
+                            'Garden',
+                            'Sport Facilities'
+                        ] as $location)
+
+                            <option value="{{ $location }}"
+                                {{ old('location') === $location ? 'selected' : '' }}>
+                                {{ $location }}
+                            </option>
+
+                        @endforeach
+
+                    </select>
+                </div>
+
+                {{-- Lost Date --}}
+                <div class="mb-4 lg:mb-3">
+                    <label class="mb-2 block font-semibold">
+                        Lost Item Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="lost_date"
+                        value="{{ old('lost_date') }}"
+                        max="{{ date('Y-m-d') }}"
+                        required
+                    >
+                </div>
+
+                {{-- Image Upload --}}
+                <div class="mb-6 lg:mb-4">
+                    <label class="mb-2 block font-semibold">
+                        Lost Item Image
+                    </label>
+
+                    <p class="mb-2 text-sm text-gray-500">
+                        Upload an image of the lost item.
+                    </p>
+
+                    <input
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                        capture="environment"
+                        class="w-full rounded-lg border p-3 text-sm"
+                        required
+                    >
+                </div>
+
+                {{-- Submit --}}
+                <button
+                    type="submit"
+                    class="w-full rounded-xl bg-green-600 px-5 py-3 font-semibold text-white transition hover:bg-green-700"
+                >
+                    Save Lost Item
+                </button>
+
+            </form>
+
+        </div>
 
     </div>
 
-    <textarea name="description"
-              placeholder="Description"
-              class="border p-2 w-full mb-3"
-              required></textarea>
+    {{-- Successful Submission Popup --}}
+    @if(session()->has('lost_item_saved'))
 
-   
-<div class="mb-4">
+        <div
+            x-data="{ open: true }"
+            x-cloak
+            x-show="open"
+            x-transition.opacity
+            @keydown.escape.window="open = false"
+            class="fixed inset-0 z-[250] flex items-center justify-center bg-black/60 p-4"
+        >
 
-    <label class="block font-semibold mb-2">
-        Location
-    </label>
+            <div
+                @click.outside="open = false"
+                x-transition.scale
+                class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-7"
+            >
 
-    <select name="location"
-            class="border p-2 w-full rounded"
-            required>
+                {{-- Success Icon --}}
+                <div class="mx-auto mb-5 flex h-[72px] w-[72px] items-center justify-center rounded-full bg-green-100">
 
-        <option value="">-- Select Campus Location --</option>
+                    <svg
+                        class="h-10 w-10 text-green-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 13l4 4L19 7"
+                        />
+                    </svg>
 
-        <option value="Library">Library</option>
-        <option value="Main Building">Main Building</option>
-        <option value="IEB Building">IEB Building</option>
-        <option value="Computer Lab">Computer Lab</option>
-        <option value="Lecturer Hostel">Lecturer Hostel</option>
-        <option value="Canteen">Canteen</option>
-        <option value="Car Park B">Car Park B</option>
-        <option value="Car Park C">Car Park C</option>
-        <option value="TCM Building">TCM Building</option>
-        <option value="Multi-Purpose Hall">Multi-Purpose Hall</option>
-        <option value="Student Hostel">Student Hostel</option>
-        <option value="Field">Field</option>
-        <option value="Garden">Garden</option>
-        <option value="Sport Facilities">Sport Facilities</option>
+                </div>
 
-    </select>
+                {{-- Heading --}}
+                <div class="text-center">
 
-</div>
+                    <h2 class="text-xl font-bold text-gray-900 sm:text-2xl">
+                        Lost Item Reported Successfully!
+                    </h2>
 
-    <div class="mb-4">
+                    <p class="mt-3 text-gray-600">
+                        Your lost item has been successfully reported.
+                        We will help you find a potential matching item.
+                    </p>
 
-        <label class="block font-semibold mb-2">
-            Lost Item Date
-        </label>
-          <input
-            type="date"
-            name="lost_date"
-            value="{{ old('lost_date', isset($lostItem) ? $lostItem->lost_date : '') }}"
-            max="{{ date('Y-m-d') }}"
-            required>
-    </div>
+                </div>
 
-    <div class="mb-4">
+                {{-- Report Information --}}
+                <div class="mt-5 rounded-xl border border-green-200 bg-green-50 p-4">
 
-        <label class="block font-semibold mb-2">
-            Lost Item Image
-        </label>
+                    <p class="text-sm font-semibold text-green-700">
+                        Your Lost Item
+                    </p>
 
-        <input type="file"
-               name="image"
-               accept="image/*"
-               capture="environment"
-               class="border p-2 w-full"
-               required>
+                    <p class="mt-2 font-bold text-green-800">
+                        {{ session('lost_item_saved.item_name') }}
+                    </p>
 
-    </div>
+                    <p class="mt-1 text-sm text-green-700">
+                        Location: {{ session('lost_item_saved.location') }}
+                    </p>
 
-    <button type="submit"
-            class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                </div>
 
-        Save Lost Item
+                {{-- OK --}}
+                <a
+                    href="{{ route('lost-items.index') }}"
+                    class="mt-6 block w-full rounded-xl bg-green-700 px-5 py-3 text-center font-semibold text-white transition hover:bg-green-800"
+                >
+                    OK
+                </a>
 
-    </button>
+            </div>
 
-</form>
+        </div>
+
+    @endif
 
 </body>
 </html>

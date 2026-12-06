@@ -1,28 +1,28 @@
 
 <!DOCTYPE html>
 <html lang="en">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>CampusFind | Lost & Found Campus System</title>
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-green-50 text-gray-800 antialiased">
+<body class="min-h-screen overflow-x-hidden bg-green-50 text-gray-800 antialiased">
 
     <!-- Navbar -->
     <nav class="sticky top-0 z-50 bg-green-800 shadow-lg">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-4 py-3 sm:flex-row sm:px-6 sm:py-4">
 
-            <a href="{{ url('/') }}"
-               class="flex items-center gap-3 text-white">
-
-                <div class="w-10 h-10 rounded-xl bg-green-500 flex items-center justify-center">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor"
-                         viewBox="0 0 24 24">
+            <!-- Logo -->
+            <a href="{{ url('/') }}" class="flex items-center gap-3 text-white">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-500">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round"
                               stroke-linejoin="round"
                               stroke-width="2"
@@ -31,24 +31,24 @@
                     </svg>
                 </div>
 
-                <span class="text-2xl font-bold tracking-wide">
+                <span class="text-xl font-bold tracking-wide sm:text-2xl">
                     CampusFind
                 </span>
             </a>
 
-            <div class="flex items-center gap-3">
-                
+            <!-- Login / Register -->
+            <div class="flex w-full items-center justify-center gap-3 sm:w-auto">
                 <a href="{{ route('login') }}"
-                   class="text-white px-5 py-2.5 rounded-xl border border-green-400 hover:bg-green-700 transition">
+                   class="rounded-xl border border-green-400 px-5 py-2.5 text-sm text-white transition hover:bg-green-700 sm:text-base">
                     Login
                 </a>
 
                 <a href="{{ route('register') }}"
-                   class="bg-green-500 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-green-400 transition shadow-md">
+                   class="rounded-xl bg-green-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-green-400 sm:text-base">
                     Register
                 </a>
-
             </div>
+
         </div>
     </nav>
 
@@ -56,54 +56,62 @@
     <!-- Hero Section -->
     <section class="relative overflow-hidden">
 
-        <div class="max-w-7xl mx-auto px-6 pt-20 pb-16 lg:pt-28 lg:pb-24">
+        <div class="mx-auto w-full max-w-7xl px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-20 lg:pb-20 lg:pt-20 xl:pb-24 xl:pt-24">
 
-            <div class="grid lg:grid-cols-2 gap-14 items-center">
+            <!-- Main Grid -->
+            <div class="grid min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
 
                 <!-- Hero Text -->
-                <div>
+                <div class="min-w-0">
 
-                    <span class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    <span class="mb-6 inline-flex max-w-full items-center gap-2 rounded-full bg-green-100 px-3 py-2 text-xs font-semibold text-green-800 sm:px-4 sm:text-sm">
+                        <span class="h-2 w-2 shrink-0 rounded-full bg-green-500"></span>
                         Campus Lost & Found Platform
                     </span>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-green-900 leading-tight">
+                    <h1 class="break-words text-4xl font-extrabold leading-tight text-green-900 sm:text-5xl lg:text-[3.25rem] xl:text-6xl">
+
                         Find What You've Lost.
+
                         <span class="text-green-600">
                             Return What You've Found.
                         </span>
+
                     </h1>
 
-                    <p class="mt-6 text-lg text-gray-600 leading-relaxed max-w-xl">
+                    <p class="mt-6 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
                         A smarter and easier way to report, search and claim
                         lost and found items within your campus community.
                     </p>
 
-                    <div class="mt-9 flex flex-wrap gap-4">
+                    <!-- Action Buttons -->
+                    <div class="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap lg:flex-nowrap">
 
                         <a href="{{ route('login') }}"
-                           class="inline-flex items-center gap-2 bg-green-700 text-white px-7 py-3.5 rounded-xl font-semibold shadow-lg hover:bg-green-800 hover:-translate-y-1 transition">
+                           class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-3.5 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-green-800 sm:w-auto lg:min-w-[185px] xl:min-w-[210px]">
 
                             Get Started
 
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor"
-                                 viewBox="0 0 24 24">
+                            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round"
                                       stroke-linejoin="round"
                                       stroke-width="2"
                                       d="M13 7l5 5m0 0l-5 5m5-5H4"/>
                             </svg>
+
                         </a>
 
                         <a href="{{ route('register') }}"
-                           class="inline-flex items-center bg-white text-green-800 border border-green-200 px-7 py-3.5 rounded-xl font-semibold hover:bg-green-100 transition">
+                           class="inline-flex w-full items-center justify-center rounded-xl border border-green-200 bg-white px-5 py-3.5 font-semibold text-green-800 transition hover:bg-green-100 sm:w-auto lg:min-w-[185px] xl:min-w-[210px]">
+
                             Create Account
+
                         </a>
 
                     </div>
 
-                    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-500">
+                    <!-- Features List -->
+                    <div class="mt-8 flex flex-col gap-3 text-sm text-gray-500 sm:flex-row sm:flex-wrap sm:gap-x-6">
 
                         <span class="flex items-center gap-2">
                             <span class="text-green-600">✓</span>
@@ -126,98 +134,107 @@
 
 
                 <!-- Hero Illustration -->
-                <div class="relative">
+                <div class="relative min-w-0 w-full">
 
-                    <div class="absolute -top-8 -right-8 w-40 h-40 bg-green-200 rounded-full blur-3xl opacity-70"></div>
+                    <!-- Background Decorations -->
+                    <div class="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-green-200 opacity-70 blur-3xl"></div>
 
-                    <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-emerald-200 rounded-full blur-3xl opacity-70"></div>
+                    <div class="absolute -bottom-8 -left-8 h-40 w-40 rounded-full bg-emerald-200 opacity-70 blur-3xl"></div>
 
-                    <div class="relative bg-white border border-green-100 rounded-3xl shadow-xl p-7 sm:p-10">
+                    <!-- Preview Card -->
+                    <div class="relative w-full rounded-3xl border border-green-100 bg-white p-4 shadow-xl sm:p-7 lg:p-6 xl:p-8">
 
-                        <div class="flex justify-between items-center mb-8">
+                        <!-- Card Header -->
+                        <div class="mb-6 flex items-center justify-between gap-3 sm:mb-8">
 
-                            <div>
-                                <p class="text-sm text-gray-500">Welcome to</p>
-                                <h2 class="text-2xl font-bold text-green-900">
+                            <div class="min-w-0">
+                                <p class="text-sm text-gray-500">
+                                    Welcome to
+                                </p>
+
+                                <h2 class="text-xl font-bold text-green-900 sm:text-2xl">
                                     CampusFind
                                 </h2>
                             </div>
 
-                            <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center text-green-700">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor"
-                                     viewBox="0 0 24 24">
+                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-green-700">
+
+                                <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round"
                                           stroke-linejoin="round"
                                           stroke-width="2"
                                           d="M12 21s7-5.5 7-12a7 7 0 10-14 0c0 6.5 7 12 7 12z"/>
                                     <circle cx="12" cy="9" r="2.5"/>
                                 </svg>
+
                             </div>
 
                         </div>
 
-
                         <!-- Example Item Cards -->
                         <div class="space-y-4">
 
-                            <div class="flex items-center gap-4 bg-green-50 border border-green-100 rounded-2xl p-4">
+                            <!-- Lost Backpack -->
+                            <div class="flex min-w-0 items-center gap-3 rounded-2xl border border-green-100 bg-green-50 p-3 sm:gap-4 sm:p-4">
 
-                                <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl">
+                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-100 text-2xl sm:h-14 sm:w-14">
                                     🎒
                                 </div>
 
-                                <div class="flex-1">
-                                    <h3 class="font-bold text-gray-800">
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="break-words font-bold text-gray-800">
                                         Lost Backpack
                                     </h3>
-                                    <p class="text-sm text-gray-500">
+
+                                    <p class="break-words text-xs text-gray-500 sm:text-sm">
                                         Reported near Library
                                     </p>
                                 </div>
 
-                                <span class="text-xs font-semibold text-red-600 bg-red-100 px-3 py-1.5 rounded-full">
+                                <span class="shrink-0 rounded-full bg-red-100 px-2 py-1 text-xs font-semibold text-red-600 sm:px-3 sm:py-1.5">
                                     Lost
                                 </span>
 
                             </div>
 
+                            <!-- Found Phone -->
+                            <div class="flex min-w-0 items-center gap-3 rounded-2xl border border-green-100 bg-green-50 p-3 sm:gap-4 sm:p-4">
 
-                            <div class="flex items-center gap-4 bg-green-50 border border-green-100 rounded-2xl p-4">
-
-                                <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl">
+                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-100 text-2xl sm:h-14 sm:w-14">
                                     📱
                                 </div>
 
-                                <div class="flex-1">
-                                    <h3 class="font-bold text-gray-800">
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="break-words font-bold text-gray-800">
                                         Found Phone
                                     </h3>
-                                    <p class="text-sm text-gray-500">
+
+                                    <p class="break-words text-xs text-gray-500 sm:text-sm">
                                         Found near Main Building
                                     </p>
                                 </div>
 
-                                <span class="text-xs font-semibold text-green-700 bg-green-100 px-3 py-1.5 rounded-full">
+                                <span class="shrink-0 rounded-full bg-green-100 px-2 py-1 text-xs font-semibold text-green-700 sm:px-3 sm:py-1.5">
                                     Found
                                 </span>
 
                             </div>
 
-
-                            <div class="bg-green-800 rounded-2xl p-5 text-white mt-5">
+                            <!-- Smart Discovery -->
+                            <div class="mt-5 rounded-2xl bg-green-800 p-4 text-white sm:p-5">
 
                                 <div class="flex items-center gap-3">
 
-                                    <div class="w-11 h-11 rounded-xl bg-green-600 flex items-center justify-center text-xl">
+                                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-600 text-xl">
                                         ✨
                                     </div>
 
-                                    <div>
+                                    <div class="min-w-0">
                                         <h3 class="font-bold">
                                             Smarter Item Discovery
                                         </h3>
 
-                                        <p class="text-sm text-green-100 mt-1">
+                                        <p class="mt-1 text-sm text-green-100">
                                             Making lost and found easier on campus.
                                         </p>
                                     </div>
@@ -240,77 +257,76 @@
 
 
     <!-- Statistics Section -->
-    <section class="max-w-7xl mx-auto px-6 pb-20">
+    <section class="mx-auto w-full max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
 
-        <div class="text-center mb-10">
+        <div class="mb-10 text-center">
 
-            <span class="text-green-700 font-semibold text-sm uppercase tracking-wider">
+            <span class="text-sm font-semibold uppercase tracking-wider text-green-700">
                 CampusFind Overview
             </span>
 
-            <h2 class="text-3xl font-bold text-green-900 mt-2">
+            <h2 class="mt-2 text-2xl font-bold text-green-900 sm:text-3xl">
                 Our Campus Community
             </h2>
 
-            <p class="text-gray-500 mt-3">
+            <p class="mt-3 text-sm text-gray-500 sm:text-base">
                 A quick overview of reported lost and found items.
             </p>
 
         </div>
 
-
-        <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <!-- Statistics Cards -->
+        <div class="mx-auto grid max-w-4xl grid-cols-1 items-stretch gap-5 sm:grid-cols-2 sm:gap-6">
 
             <!-- Lost Items -->
-            <div class="bg-white rounded-2xl border border-green-100 shadow-sm p-8 hover:shadow-lg hover:-translate-y-1 transition">
+            <div class="flex h-full flex-col justify-between rounded-2xl border border-green-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-8">
 
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-3">
 
-                    <div>
-                        <p class="text-gray-500 font-medium">
+                    <div class="min-w-0">
+                        <p class="font-medium text-gray-500">
                             Total Lost Items
                         </p>
 
-                        <h3 class="text-5xl font-extrabold text-green-800 mt-3">
+                        <h3 class="mt-3 text-4xl font-extrabold text-green-800 sm:text-5xl">
                             {{ $lostCount }}
                         </h3>
                     </div>
 
-                    <div class="w-16 h-16 rounded-2xl bg-red-50 flex items-center justify-center text-3xl">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-2xl sm:h-16 sm:w-16 sm:text-3xl">
                         🔍
                     </div>
 
                 </div>
 
-                <p class="text-sm text-gray-500 mt-5">
+                <p class="mt-5 text-sm text-gray-500">
                     Items reported missing on campus.
                 </p>
 
             </div>
 
-
             <!-- Found Items -->
-            <div class="bg-white rounded-2xl border border-green-100 shadow-sm p-8 hover:shadow-lg hover:-translate-y-1 transition">
+            <div class="flex h-full flex-col justify-between rounded-2xl border border-green-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-8">
 
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-3">
 
-                    <div>
-                        <p class="text-gray-500 font-medium">
+                    <div class="min-w-0">
+                        <p class="font-medium text-gray-500">
                             Total Found Items
                         </p>
 
-                        <h3 class="text-5xl font-extrabold text-green-800 mt-3">
+                        <h3 class="mt-3 text-4xl font-extrabold text-green-800 sm:text-5xl">
                             {{ $foundCount }}
                         </h3>
                     </div>
 
-                    <div class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center text-3xl">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-2xl sm:h-16 sm:w-16 sm:text-3xl">
                         🎁
                     </div>
 
                 </div>
 
-                <p class="text-sm text-gray-500 mt-5">
+                <p class="mt-5 text-sm text-gray-500">
                     Items reported found by campus members.
                 </p>
 
@@ -322,90 +338,86 @@
 
 
     <!-- Features Section -->
-    <section class="bg-white py-20">
+    <section class="bg-white py-14 sm:py-20">
 
-        <div class="max-w-7xl mx-auto px-6">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
 
-            <div class="text-center mb-14">
+            <div class="mb-10 text-center sm:mb-14">
 
-                <span class="text-green-700 font-semibold text-sm uppercase tracking-wider">
+                <span class="text-sm font-semibold uppercase tracking-wider text-green-700">
                     What We Offer
                 </span>
 
-                <h2 class="text-3xl font-bold text-green-900 mt-2">
+                <h2 class="mt-2 text-2xl font-bold text-green-900 sm:text-3xl">
                     Designed to Make Finding Easier
                 </h2>
 
-                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+                <p class="mx-auto mt-4 max-w-2xl text-sm text-gray-500 sm:text-base">
                     CampusFind provides useful tools to help students
                     manage lost and found items more efficiently.
                 </p>
 
             </div>
 
-
-            <div class="grid md:grid-cols-3 gap-7">
+            <!-- Feature Cards -->
+            <div class="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3 md:gap-7">
 
                 <!-- Feature 1 -->
-                <div class="rounded-2xl border border-green-100 bg-green-50 p-8 hover:shadow-lg hover:-translate-y-1 transition">
+                <div class="flex h-full flex-col rounded-2xl border border-green-100 bg-green-50 p-6 transition hover:-translate-y-1 hover:shadow-lg sm:p-8">
 
-                    <div class="w-14 h-14 bg-green-700 text-white rounded-2xl flex items-center justify-center mb-6">
+                    <div class="mb-6 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-700 text-white">
 
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor"
-                             viewBox="0 0 24 24">
+                        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <circle cx="11" cy="11" r="7" stroke-width="2"/>
-                            <path stroke-linecap="round" stroke-width="2"
-                                  d="M20 20l-4-4"/>
+                            <path stroke-linecap="round" stroke-width="2" d="M20 20l-4-4"/>
                         </svg>
 
                     </div>
 
-                    <h3 class="text-xl font-bold text-green-900 mb-3">
+                    <h3 class="mb-3 text-xl font-bold text-green-900">
                         Smart Image Matching
                     </h3>
 
-                    <p class="text-gray-600 leading-relaxed">
+                    <p class="flex-1 leading-relaxed text-gray-600">
                         AI-powered image matching helps identify similar
                         lost and found items more efficiently.
                     </p>
 
                 </div>
 
-
                 <!-- Feature 2 -->
-                <div class="rounded-2xl border border-green-100 bg-green-50 p-8 hover:shadow-lg hover:-translate-y-1 transition">
+                <div class="flex h-full flex-col rounded-2xl border border-green-100 bg-green-50 p-6 transition hover:-translate-y-1 hover:shadow-lg sm:p-8">
 
-                    <div class="w-14 h-14 bg-green-700 text-white rounded-2xl flex items-center justify-center mb-6">
+                    <div class="mb-6 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-700 text-white">
 
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor"
-                             viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round"
+                        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
                                   stroke-width="2"
                                   d="M9 12l2 2 4-4m5-1a8 8 0 11-16 0 8 8 0 0116 0z"/>
                         </svg>
 
                     </div>
 
-                    <h3 class="text-xl font-bold text-green-900 mb-3">
+                    <h3 class="mb-3 text-xl font-bold text-green-900">
                         Secure Claim Verification
                     </h3>
 
-                    <p class="text-gray-600 leading-relaxed">
+                    <p class="flex-1 leading-relaxed text-gray-600">
                         An administrative verification process helps
                         ensure that items are returned to their rightful owners.
                     </p>
 
                 </div>
 
-
                 <!-- Feature 3 -->
-                <div class="rounded-2xl border border-green-100 bg-green-50 p-8 hover:shadow-lg hover:-translate-y-1 transition">
+                <div class="flex h-full flex-col rounded-2xl border border-green-100 bg-green-50 p-6 transition hover:-translate-y-1 hover:shadow-lg sm:p-8">
 
-                    <div class="w-14 h-14 bg-green-700 text-white rounded-2xl flex items-center justify-center mb-6">
+                    <div class="mb-6 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-700 text-white">
 
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor"
-                             viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round"
+                        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
                                   stroke-width="2"
                                   d="M12 21s7-5.5 7-12a7 7 0 10-14 0c0 6.5 7 12 7 12z"/>
                             <circle cx="12" cy="9" r="2.5"/>
@@ -413,11 +425,11 @@
 
                     </div>
 
-                    <h3 class="text-xl font-bold text-green-900 mb-3">
+                    <h3 class="mb-3 text-xl font-bold text-green-900">
                         Campus Location Tracking
                     </h3>
 
-                    <p class="text-gray-600 leading-relaxed">
+                    <p class="flex-1 leading-relaxed text-gray-600">
                         View reported lost and found item locations
                         through the campus map.
                     </p>
@@ -432,21 +444,23 @@
 
 
     <!-- Call To Action -->
-    <section class="bg-green-800 py-16">
+    <section class="bg-green-800 py-12 sm:py-16">
 
-        <div class="max-w-5xl mx-auto px-6 text-center">
+        <div class="mx-auto w-full max-w-5xl px-4 text-center sm:px-6">
 
-            <h2 class="text-3xl sm:text-4xl font-bold text-white">
+            <h2 class="text-2xl font-bold text-white sm:text-4xl">
                 Ready to Find Your Lost Item?
             </h2>
 
-            <p class="text-green-100 mt-4 text-lg">
+            <p class="mt-4 text-base text-green-100 sm:text-lg">
                 Join CampusFind and make lost and found easier for everyone.
             </p>
 
             <a href="{{ route('register') }}"
-               class="inline-block mt-8 bg-green-500 text-white px-8 py-3.5 rounded-xl font-bold hover:bg-green-400 transition shadow-lg">
+               class="mt-8 inline-block w-full rounded-xl bg-green-500 px-8 py-3.5 font-bold text-white shadow-lg transition hover:bg-green-400 sm:w-auto">
+
                 Join CampusFind
+
             </a>
 
         </div>
@@ -455,16 +469,16 @@
 
 
     <!-- Footer -->
-    <footer class="bg-gray-950 text-gray-300 py-8">
+    <footer class="bg-gray-950 py-8 text-gray-300">
 
-        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
 
             <div>
                 <h3 class="text-xl font-bold text-white">
                     CampusFind
                 </h3>
 
-                <p class="text-sm text-gray-400 mt-1">
+                <p class="mt-1 text-sm text-gray-400">
                     Keep Track of Lost & Found Items on Campus.
                 </p>
             </div>
