@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
+     @section('title', 'AI Image Matching')
+     <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Image Matching - CampusFind</title>
+    <title>@yield('title') </title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
