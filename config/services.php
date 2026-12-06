@@ -13,6 +13,9 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+'ai_matching' => [
+    'url' => env('AI_MATCHING_URL', 'http://127.0.0.1:5001'),
+],
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),

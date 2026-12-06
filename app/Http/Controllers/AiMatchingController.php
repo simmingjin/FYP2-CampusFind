@@ -80,9 +80,9 @@ class AiMatchingController extends Controller
             }
 
             // Send images to the local Python AI service.
-            $response = $request->post(
-                'http://127.0.0.1:5001/match'
-            );
+            $aiUrl = rtrim(config('services.ai_matching.url'), '/');
+
+            $response = $request->post($aiUrl . '/match');
 
             if (!$response->successful()) {
                 Log::warning(
