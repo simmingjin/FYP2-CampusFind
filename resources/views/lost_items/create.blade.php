@@ -23,11 +23,15 @@
 
 <body class="min-h-screen bg-green-50 px-4 py-6 sm:px-6 sm:py-10">
 
-    <div class="mx-auto w-full max-w-5xl">
+   <div class="mx-auto w-full max-w-5xl">
 
+    <div class="mx-auto w-full max-w-3xl">
+
+        {{-- Back Button --}}
         @include('components.back-button')
 
-        <div class="mx-auto mt-8 w-full max-w-3xl lg:mt-4">
+        {{-- Page Content --}}
+        <div class="mt-8 w-full lg:mt-4">
 
             {{-- Page Title --}}
             <h1 class="mb-6 text-2xl font-bold sm:text-3xl lg:mb-4">
@@ -52,7 +56,7 @@
                 action="{{ route('lost-items.store') }}"
                 method="POST"
                 enctype="multipart/form-data"
-                class="rounded-2xl bg-white p-4 shadow-sm sm:p-6 lg:p-5"
+                class="rounded-2xl bg-transparent p-4 shadow-none sm:p-6 lg:p-5"
             >
 
                 @csrf
@@ -191,7 +195,6 @@
                         type="file"
                         name="image"
                         accept="image/*"
-                        capture="environment"
                         class="w-full rounded-lg border p-3 text-sm"
                         required
                     >
@@ -210,6 +213,8 @@
         </div>
 
     </div>
+
+</div>
 
     {{-- Successful Submission Popup --}}
     @if(session()->has('lost_item_saved'))
