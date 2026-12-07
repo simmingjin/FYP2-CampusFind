@@ -19,6 +19,20 @@
             display: none !important;
         }
     </style>
+
+    <style>
+    /* Show Take Photo on mobile only */
+    .mobile-camera-button {
+        display: block;
+    }
+
+    @media screen and (min-width: 768px) {
+        .mobile-camera-button {
+            display: none !important;
+        }
+    }
+</style>
+
 </head>
 
 <body class="min-h-screen bg-green-50 px-4 py-6 sm:px-6 sm:py-10">
@@ -240,26 +254,67 @@
 
                 </div>
 
+
                 {{-- Image Upload --}}
                 <div class="mb-6 lg:mb-4">
-
                     <label class="mb-2 block font-semibold">
                         Found Item Image
                     </label>
 
-                    <p class="mb-2 text-sm text-gray-500">
-                        Upload an image of the found item.
+                    <p class="mb-3 text-sm text-gray-500">
+                        Choose an image from your gallery or take a new photo.
                     </p>
 
+                    {{-- Image File Input --}}
                     <input
                         type="file"
+                        id="found_item_image"
                         name="image"
                         accept="image/*"
                         class="w-full rounded-lg border p-3 text-sm"
                         required
                     >
 
+                     <button
+                        type="button"
+                        onclick="openFoundItemCamera()"
+                        class="mobile-camera-button mt-3 w-full rounded-xl bg-green-200 px-5 py-3 font-semibold text-green-900 transition hover:bg-green-300"
+
+                    >
+                        📷 Take Photo
+                    </button>
+
+                    <p id="found_image_filename"
+                    class="mt-2 text-sm text-gray-500">
+                    </p>
                 </div>
+
+                <script>
+                    function openFoundItemCamera() {
+                        const input = document.getElementById('found_item_image');
+
+                        // Temporarily request the rear camera on supported mobile devices
+                        input.setAttribute('capture', 'environment');
+
+                        input.click();
+                    }
+
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const input = document.getElementById('found_item_image');
+                        const filename = document.getElementById('found_image_filename');
+
+                        input.addEventListener('change', function () {
+                            // Remove capture so normal file selection remains available
+                            input.removeAttribute('capture');
+
+                            if (input.files.length > 0) {
+                                filename.textContent =
+                                    'Selected: ' + input.files[0].name;
+                            }
+                        });
+                    });
+                </script>
+
 
                 {{-- Submit Button --}}
                 <button
