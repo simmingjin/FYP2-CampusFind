@@ -1,32 +1,9 @@
+@section('title', 'Found Items')
 
-<!DOCTYPE html>
-<html lang="en">
-    @section('title', 'Found Items ')
-    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') </title>
-    <style>
-    [x-cloak] {
-        display: none !important;
-    }
-</style>
+<x-app-layout>
+    <main class="mx-auto min-h-screen w-full max-w-7xl bg-slate-50 px-4 py-8 text-gray-800 sm:px-6 lg:px-8">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body class="min-h-screen bg-green-50 text-gray-800">
-
-    <main class="max-w-7xl mx-auto px-5 sm:px-8 py-8">
-
-        <!-- Back Button -->
-        <div class="mb-7">
-            @include('components.back-button')
-        </div>
-
-
-        <!-- Page Header -->
+<!-- Page Header -->
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5 mb-8">
 
             <div>
@@ -72,110 +49,135 @@
         @endif
 
 
-        <!-- Search & Filter -->
-        <div class="bg-white rounded-2xl border border-green-100 shadow-sm p-5 sm:p-6 mb-8">
+       
+{{-- Modern Search & Filter --}}
+<div class="mb-8 w-full overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
 
-            <div class="mb-4">
-                <h2 class="text-lg font-bold text-gray-800">
-                    Search & Filter
+    <div class="border-b border-gray-100 px-5 py-5 sm:px-7">
+        <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor"
+                     viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M21 21l-5.2-5.2m2.2-5.3a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z"/>
+                </svg>
+            </div>
+            <div>
+                <h2 class="text-lg font-bold text-gray-900">
+                    Find Found Items
                 </h2>
-
-                <p class="text-sm text-gray-500 mt-1">
-                    Find found items by name, category or location.
+                <p class="mt-1 text-sm text-gray-500">
+                    Search for items found around your campus.
                 </p>
             </div>
+        </div>
+    </div>
 
-            <form method="GET"
-                  action="{{ route('found-items.index') }}"
-                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <form method="GET"
+          action="{{ route('found-items.index') }}"
+          class="space-y-5 p-5 sm:p-7">
 
-                <input
+        <div>
+            <label for="found-search"
+                   class="mb-2 block text-sm font-semibold text-gray-700">
+                Search by Item Name
+            </label>
+
+            <input
+                    id="found-search"
                     type="text"
                     name="search"
                     value="{{ request('search') }}"
-                    placeholder="Search item..."
-                    class="w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 focus:border-green-600 focus:ring-2 focus:ring-green-100 outline-none transition">
+                    placeholder="e.g. Water Bottle, Wallet, Keys..."
+                    class="block h-14 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50">
+        </div>
 
-                
-                <select
-                name="category"
-                    class="w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-green-600 focus:ring-2 focus:ring-green-100 outline-none transition">
-                   
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+            <div>
+                <label for="found-category"
+                       class="mb-2 block text-sm font-semibold text-gray-700">
+                    Category
+                </label>
+
+                <select id="found-category"
+                        name="category"
+                        class="block h-14 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-700 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50">
 
                     <option value="">All Categories</option>
 
-                        @foreach([
-                        'Electronics',
-                         'Books',
-                        'Stationery',
-                         'Clothing',
-                          'Wallet',
-                          'Keys',
-                          'Student Card',
-                           'Others'
-                          ] as $category)
+                    @foreach([
+                        'Electronics', 'Books', 'Stationery', 'Clothing',
+                        'Wallet', 'Keys', 'Student Card', 'Others'
+                    ] as $category)
 
-        <option value="{{ $category }}"
-            @selected(request('category') === $category)>
-            {{ $category }}
-        </option>
+                        <option value="{{ $category }}"
+                            @selected(request('category') === $category)>
+                            {{ $category }}
+                        </option>
 
-    @endforeach
+                    @endforeach
+                </select>
+            </div>
 
-</select>
+            <div>
+                <label for="found-location"
+                       class="mb-2 block text-sm font-semibold text-gray-700">
+                    Campus Location
+                </label>
 
+                <select id="found-location"
+                        name="location"
+                        class="block h-14 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-700 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50">
 
-               
-                <select
-                name="location"
-                class="w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 bg-white focus:border-green-600 focus:ring-2 focus:ring-green-100 outline-none transition">
+                    <option value="">All Locations</option>
 
-                <option value="">All Locations</option>
+                    @foreach([
+                        'Library', 'Main Building', 'IEB Building',
+                        'Computer Lab', 'Lecturer Hostel', 'Canteen',
+                        'Car Park B', 'Car Park C', 'TCM Building',
+                        'Multi-Purpose Hall', 'Student Hostel', 'Field',
+                        'Garden', 'Sport Facilities'
+                    ] as $location)
 
-                        @foreach([
-                            'Library',
-                            'Main Building',
-                            'IEB Building',
-                            'Computer Lab',
-                            'Lecturer Hostel',
-                            'Canteen',
-                            'Car Park B',
-                            'Car Park C',
-                            'TCM Building',
-                            'Multi-Purpose Hall',
-                            'Student Hostel',
-                            'Field',
-                            'Garden',
-                            'Sport Facilities'
-                        ] as $location)
+                        <option value="{{ $location }}"
+                            @selected(request('location') === $location)>
+                            {{ $location }}
+                        </option>
 
-        <option value="{{ $location }}"
-            @selected(request('location') === $location)>
-            {{ $location }}
-        </option>
-
-    @endforeach
-
-</select>
-
-
-                <div class="flex gap-2">
-
-                    <button type="submit"
-                            class="flex-1 bg-green-700 text-white px-5 py-3 rounded-xl font-semibold hover:bg-green-800 transition">
-                        Search
-                    </button>
-
-                    <a href="{{ route('found-items.index') }}"
-                       class="inline-flex items-center justify-center bg-gray-100 text-gray-600 px-4 py-3 rounded-xl hover:bg-gray-200 transition">
-                        Reset
-                    </a>
-
-                </div>
-
-            </form>
+                    @endforeach
+                </select>
+            </div>
 
         </div>
+
+        <div class="flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:items-center sm:gap-3">
+
+            <button type="submit"
+                    class="inline-flex min-h-12 w-full min-w-[160px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-emerald-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-100 sm:w-auto">
+
+                <svg class="h-5 w-5" fill="none" stroke="currentColor"
+                     viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M21 21l-5.2-5.2m2.2-5.3a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z"/>
+                </svg>
+
+                Search Items
+            </button>
+
+            <a href="{{ route('found-items.index') }}"
+               class="inline-flex min-h-12 w-full min-w-[140px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-100 sm:w-auto">
+
+                Reset Filters
+            </a>
+
+        </div>
+
+    </form>
+</div>
+
 
 
         <!-- Item Listing Header -->
@@ -314,7 +316,7 @@
                                 View Details
                             </a>
 
-                            @if(!auth()->user()->is_admin)
+                           @if((int) $item->user_id === (int) auth()->id())
                             <a href="{{ route('found-items.edit', $item->id) }}"
                                class="bg-blue-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-700 transition">
                                 Edit
@@ -323,6 +325,7 @@
 
                            
                             @if(!auth()->user()->is_admin)
+                            @if((int) $item->user_id === (int) auth()->id())
                                 <form
                                 action="{{ route('found-items.destroy', $item->id) }}"
                                 method="POST"
@@ -405,7 +408,8 @@
                                 </div>
 
                             </form>
-@endif
+                            @endif
+                        @endif
 
                     </div> {{-- Close Actions --}}
 
@@ -468,7 +472,6 @@
                                        
                                         <div class="mt-2 flex flex-wrap gap-3">
                                         <button
-                                            a href="{{ route('my-claims.index') }}"
                                             type="submit"
                                             
                                             
@@ -516,8 +519,5 @@
             </div>
 
         @endforelse
-
     </main>
-
-</body>
-</html>
+</x-app-layout>

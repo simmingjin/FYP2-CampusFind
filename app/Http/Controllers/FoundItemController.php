@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\FoundItem;
 use App\Models\Claim;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class FoundItemController extends Controller
 {
@@ -56,21 +58,22 @@ class FoundItemController extends Controller
     /**
      * Store a newly created resource.
      */
+   
     public function store(Request $request)
     {
         $request->validate([
-            'item_name' => 'required',
-            'category' => 'required',
-            'location' => 'required',
-            'found_date' => 'required|date|before_or_equal:today',
+            'item_name' => 'required|string|max:255',
+            'category' => 'required|string',
+            'location' => 'required|string',
+            'description' => 'required|string',
+            'storage_location' => 'required|string',
+            'found_date' => ['required', 'date','before_or_equal:' . Carbon::now('Asia/Kuala_Lumpur')->toDateString()
+],
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
         ]);
 
-        $imagePath = null;
-
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')
-                ->store('found_items', 'public');
-        }
+        $imagePath = $request->file('image')
+            ->store('found_items', 'public');
 
         $foundItem = FoundItem::create([
             'user_id' => auth()->id(),
@@ -102,38 +105,82 @@ class FoundItemController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(FoundItem $foundItem)
-    {
-        return view('found_items.edit', compact('foundItem'));
-    }
+{
+    // Only the original owner can edit this item
+    abort_unless(
+        (int) $foundItem->user_id === (int) auth()->id(),
+        403
+    );
+
+    return view('found_items.edit', compact('foundItem'));
+}
 
     /**
      * Update the specified resource.
      */
     public function update(Request $request, FoundItem $foundItem)
-    {
-        $data = $request->validate([
-            'item_name' => 'required|string|max:255',
-            'category' => 'required|string',
-            'location' => 'required|string',
-            'description' => 'nullable|string',
-            'storage_location' => 'nullable|string',
-            'found_date' => 'required|date|before_or_equal:today',
-        ]);
+{
 
+ abort_unless(
+        (int) $foundItem->user_id === (int) auth()->id(),
+        403
+    );
+
+    $data = $request->validate([
+        'item_name' => 'required|string|max:255',
+        'category' => 'required|string',
+        'location' => 'required|string',
+        'description' => 'required|string',
+        'storage_location' => 'required|string',
+        'found_date' => [
+            'required',
+            'date',
+            'before_or_equal:' . Carbon::now('Asia/Kuala_Lumpur')->toDateString()
+        ],
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
+    ]);
+
+
+        // Keep the old image path.
+        $oldImagePath = $foundItem->image;
+
+        // Upload a new image only if the user selected one.
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')
+                ->store('found_items', 'public');
+        }
+
+        // Update the database first.
         $foundItem->update($data);
 
-        return redirect()
-            ->route('found-items.index')
-            ->with('success', 'Found item updated successfully.');
-    }
-
+        // Delete the old image after successful database update.
+        if ($request->hasFile('image') && $oldImagePath) {
+            Storage::disk('public')->delete($oldImagePath);
+        }
+        }
     /**
      * Remove the specified resource from storage.
      */
+    
     public function destroy(FoundItem $foundItem)
-    {
-        $foundItem->delete();
+{
+    // Only the original owner can cancel this report
+    abort_unless(
+        (int) $foundItem->user_id === (int) auth()->id(),
+        403
+    );
 
-        return redirect()->route('found-items.index');
+    // Delete the stored image
+    if ($foundItem->image) {
+        Storage::disk('public')->delete($foundItem->image);
     }
+
+    // Delete the database record
+    $foundItem->delete();
+
+    return redirect()
+        ->route('found-items.index')
+        ->with('success', 'Found item report cancelled successfully.');
+}
+
 }

@@ -123,41 +123,58 @@
                 </div>
             </header>
 
-            
-            
 
+            {{-- Global Back Button --}}
+            @if (!request()->routeIs(
+                'dashboard',
+                'lost-items.create',
+                'found-items.create',
+                'lost-items.index',
+                'found-items.index'
+            ))
 
-{{-- Global Back Button --}}
-@unless (request()->routeIs('dashboard'))
-    @php
-        $backUrl = route('dashboard');
+                @php
+                    // Default destination
+                    $backUrl = route('dashboard');
 
-        if (request()->routeIs('my-claims.*')) {
-            $backUrl = route('dashboard');
-        } elseif (request()->routeIs('notifications.*')) {
-            $backUrl = route('dashboard');
-        }
-    @endphp
+                    // Lost Items pages return to Lost Items list
+                    if (request()->routeIs('lost-items.*')) {
+                        $backUrl = route('lost-items.index');
+                    }
 
-    <div class="bg-slate-50 px-6 pt-5 sm:px-8">
-        <a href="{{ $backUrl }}"
-           class="inline-flex items-center gap-2 rounded-xl border border-teal-800 bg-teal-800 px-5 py-3 text-sm font-semibold text-white shadow-md transition duration-200 hover:border-teal-950 hover:bg-teal-950 hover:shadow-lg active:scale-95">
+                    // Found Items pages return to Found Items list
+                    elseif (request()->routeIs('found-items.*')) {
+                        $backUrl = route('found-items.index');
+                    }
 
-            <svg class="h-4 w-4"
-                 fill="none"
-                 stroke="currentColor"
-                 viewBox="0 0 24 24">
-                <path stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M15 19l-7-7 7-7"/>
-            </svg>
+                    // Other pages
+                    elseif (
+                        request()->routeIs('my-claims.*') ||
+                        request()->routeIs('notifications.*')
+                    ) {
+                        $backUrl = route('dashboard');
+                    }
+                @endphp
 
-            Back
-        </a>
-    </div>
-@endunless
+                <div class="bg-slate-50 px-6 pt-5 sm:px-8">
+                    <a href="{{ $backUrl }}"
+                    class="inline-flex items-center gap-2 rounded-xl border border-teal-800 bg-teal-800 px-5 py-3 text-sm font-semibold text-white shadow-md transition duration-200 hover:border-teal-950 hover:bg-teal-950 hover:shadow-lg active:scale-95">
 
+                        <svg class="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M15 19l-7-7 7-7"/>
+                        </svg>
+
+                        Back
+                    </a>
+                </div>
+
+            @endif
 
             {{-- Page Heading --}}
             @isset($header)
