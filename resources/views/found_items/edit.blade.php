@@ -1,132 +1,244 @@
-<!DOCTYPE html>
-<html>
-    @section('title', 'Edit Found Item')
-    <link rel="icon" type="image/svg+xml" href="{{ asset('logo.svg') }}">
-<head>
-    <title>@yield('title')</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
 
-<body class="bg-green-50 p-10">
-    
-    @include('components.back-button')
+@section('title', 'Edit Found Item')
 
-    <h1 class="text-3xl font-bold mb-6">
-        Edit Found Item
-    </h1>
+<x-app-layout>
+    <main class="min-h-screen bg-slate-50 px-4 py-7 sm:px-6 lg:px-8">
 
-    <form action="{{ route('found-items.update', $foundItem->id) }}" method="POST">
+        <div class="mx-auto max-w-4xl">
 
-        @csrf
-        @method('PUT')
+            {{-- Page Header --}}
+            <div class="mb-7">
+                <span class="text-sm font-bold uppercase tracking-wider text-emerald-700">
+                    CampusFind Management
+                </span>
 
-        <div class="mb-4">
-            <label>Item Name</label>
+                <h1 class="mt-2 text-3xl font-extrabold text-slate-900">
+                    Edit Found Item
+                </h1>
 
-            <input type="text"
-                   name="item_name"
-                   value="{{ $foundItem->item_name }}"
-                   class="border p-2 w-full">
+                <p class="mt-2 text-sm text-slate-500">
+                    Update the information of your reported found item.
+                </p>
+            </div>
+
+            {{-- Validation Errors --}}
+            @if($errors->any())
+                <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    <p class="mb-2 font-bold">Please check the following errors:</p>
+
+                    @foreach($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            {{-- Edit Form --}}
+            <div class="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm">
+
+                <div class="border-b border-slate-100 px-5 py-5 sm:px-8">
+                    <h2 class="text-lg font-bold text-slate-900">
+                        Found Item Information
+                    </h2>
+
+                    <p class="mt-1 text-sm text-slate-500">
+                        Please make sure all information is correct.
+                    </p>
+                </div>
+
+               <form
+                    action="{{ route('found-items.update', $foundItem->id) }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="space-y-6 p-5 sm:p-8">
+
+                    @csrf
+                    @method('PUT')
+
+                    {{-- Item Name --}}
+                    <div>
+                        <label for="item_name" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Item Name
+                        </label>
+
+                        <input
+                            id="item_name"
+                            type="text"
+                            name="item_name"
+                            value="{{ old('item_name', $foundItem->item_name) }}"
+                            required
+                            class="block h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50">
+                    </div>
+
+                    {{-- Category --}}
+                    <div>
+                        <label for="category" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Category
+                        </label>
+
+                        <input
+                            id="category"
+                            type="text"
+                            name="category"
+                            value="{{ old('category', $foundItem->category) }}"
+                            required
+                            class="block h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50">
+                    </div>
+
+                    {{-- Description --}}
+                    <div>
+                        <label for="description" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            class="block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50">{{ old('description', $foundItem->description) }}</textarea>
+                    </div>
+
+                    {{-- Campus Location --}}
+                    <div>
+                        <label for="location" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Campus Location
+                        </label>
+
+                        <select
+                            id="location"
+                            name="location"
+                            required
+                            class="block h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50">
+
+                            <option value="">-- Select Campus Location --</option>
+
+                            @foreach([
+                                'Library',
+                                'Main Building',
+                                'IEB Building',
+                                'Computer Lab',
+                                'Lecturer Hostel',
+                                'Canteen',
+                                'Car Park B',
+                                'Car Park C',
+                                'TCM Building',
+                                'Multi-Purpose Hall',
+                                'Student Hostel',
+                                'Field',
+                                'Garden',
+                                'Sport Facilities'
+                            ] as $location)
+
+                                <option value="{{ $location }}"
+                                    @selected(old('location', $foundItem->location) == $location)>
+                                    {{ $location }}
+                                </option>
+
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- Storage Location --}}
+                    <div>
+                        <label for="storage_location" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Storage Location
+                        </label>
+
+                        <select
+                            id="storage_location"
+                            name="storage_location"
+                            required
+                            class="block h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50">
+
+                            <option value="">-- Select Storage Location --</option>
+
+                            @foreach([
+                                'Security Office',
+                                'Library Counter',
+                                'AGO'
+                            ] as $storage)
+
+                                <option value="{{ $storage }}"
+                                    @selected(old('storage_location', $foundItem->storage_location) == $storage)>
+                                    @if($storage === 'AGO')
+                                        AGO (Asset Management and General Affairs Office)
+                                    @else
+                                        {{ $storage }}
+                                    @endif
+                                </option>
+
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- Found Date --}}
+                    <div>
+                        <label for="found_date" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Found Date
+                        </label>
+
+                        <input
+                            id="found_date"
+                            type="date"
+                            name="found_date"
+                            value="{{ old('found_date', $foundItem->found_date) }}"
+                            max="{{ date('Y-m-d') }}"
+                            required
+                            class="block h-12 w-full max-w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-50 sm:max-w-xs">
+                    </div>
+
+                     {{-- Found Item Image --}}
+                    <div>
+                        <label for="image" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Found Item Image
+                        </label>
+
+                        {{-- Current Image --}}
+                        @if($foundItem->image)
+                            <div class="mb-3">
+                                <p class="mb-2 text-xs font-medium text-slate-500">
+                                    Current Image
+                                </p>
+
+                                <img
+                                    src="{{ asset('storage/' . $foundItem->image) }}"
+                                    alt="{{ $foundItem->item_name }}"
+                                    class="h-40 w-40 rounded-xl border border-slate-200 bg-slate-50 object-contain p-2">
+                            </div>
+                        @endif
+
+                        <input
+                            id="image"
+                            type="file"
+                            name="image"
+                            accept="image/jpeg,image/png,image/jpg,image/gif,image/webp"
+                            capture="environment"
+                            class="block w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-100 file:px-4 file:py-2 file:font-semibold file:text-emerald-700 hover:file:bg-emerald-200">
+
+                        <p class="mt-2 text-xs text-slate-500">
+                            Select a new image only if you want to replace the current image.
+                        </p>
+                    </div>
+
+                   {{-- Buttons --}}
+                <div class="flex flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center">
+
+                    <button
+                        type="submit"
+                        class="inline-flex min-h-12 w-full min-w-[170px] items-center justify-center whitespace-nowrap rounded-xl bg-emerald-700 px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:bg-emerald-800 hover:shadow-md active:scale-[0.98] sm:w-auto">
+                        Update Found Item
+                    </button>
+
+                    <a
+                        href="{{ route('found-items.index') }}"
+                        class="inline-flex min-h-12 w-full min-w-[110px] items-center justify-center whitespace-nowrap rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-600 transition duration-200 hover:border-slate-300 hover:bg-slate-50 sm:w-auto">
+                        Cancel
+                    </a>
+
+                </div>
+
+                </form>
+            </div>
+
         </div>
-
-        <div class="mb-4">
-            <label>Category</label>
-
-            <input type="text"
-                   name="category"
-                   value="{{ $foundItem->category }}"
-                   class="border p-2 w-full">
-        </div>
-
-        <div class="mb-4">
-            <label>Description</label>
-
-            <textarea name="description"
-                      class="border p-2 w-full">{{ $foundItem->description }}</textarea>
-        </div>
-
-       
-<div class="mb-4">
-    <label class="block font-semibold mb-2">
-        Location
-    </label>
-
-    <select name="location"
-            class="border p-2 w-full rounded"
-            required>
-
-        <option value="">-- Select Campus Location --</option>
-
-        <option value="Library" {{ $foundItem->location == 'Library' ? 'selected' : '' }}>Library</option>
-        <option value="Main Building" {{ $foundItem->location == 'Main Building' ? 'selected' : '' }}>Main Building</option>
-        <option value="IEB Building" {{ $foundItem->location == 'IEB Building' ? 'selected' : '' }}>IEB Building</option>
-        <option value="Computer Lab" {{ $foundItem->location == 'Computer Lab' ? 'selected' : '' }}>Computer Lab</option>
-        <option value="Lecturer Hostel" {{ $foundItem->location == 'Lecturer Hostel' ? 'selected' : '' }}>Lecturer Hostel</option>
-        <option value="Canteen" {{ $foundItem->location == 'Canteen' ? 'selected' : '' }}>Canteen</option>
-        <option value="Car Park B" {{ $foundItem->location == 'Car Park B' ? 'selected' : '' }}>Car Park B</option>
-        <option value="Car Park C" {{ $foundItem->location == 'Car Park C' ? 'selected' : '' }}>Car Park C</option>
-        <option value="TCM Building" {{ $foundItem->location == 'TCM Building' ? 'selected' : '' }}>TCM Building</option>
-        <option value="Multi-Purpose Hall" {{ $foundItem->location == 'Multi-Purpose Hall' ? 'selected' : '' }}>Multi-Purpose Hall</option>
-        <option value="Student Hostel" {{ $foundItem->location == 'Student Hostel' ? 'selected' : '' }}>Student Hostel</option>
-        <option value="Field" {{ $foundItem->location == 'Field' ? 'selected' : '' }}>Field</option>
-        <option value="Garden" {{ $foundItem->location == 'Garden' ? 'selected' : '' }}>Garden</option>
-        <option value="Sport Facilities" {{ $foundItem->location == 'Sport Facilities' ? 'selected' : '' }}>Sport Facilities</option>
-
-    </select>
-</div>
-
-
-<div class="mb-4">
-
-    <label class="block font-semibold mb-2">
-        Storage Location
-    </label>
-
-    <select name="storage_location"
-            class="border p-2 w-full rounded"
-            required>
-
-        <option value="">-- Select Storage Location --</option>
-
-        <option value="Security Office"
-            {{ $foundItem->storage_location == 'Security Office' ? 'selected' : '' }}>
-            Security Office
-        </option>
-
-        <option value="Library Counter"
-            {{ $foundItem->storage_location == 'Library Counter' ? 'selected' : '' }}>
-            Library Counter
-        </option>
-
-        <option value="AGO"
-            {{ $foundItem->storage_location == 'AGO' ? 'selected' : '' }}>
-            AGO (Asset Management and General Affairs Office)
-        </option>
-
-    </select>
-
-</div>
-
-        <div class="mb-4">
-            <label>Found Date</label>
-
-           <input
-            type="date"
-            name="found_date"
-            value="{{ old('found_date', isset($foundItem) ? $foundItem->found_date : '') }}"
-            max="{{ date('Y-m-d') }}"
-            required
->
-        </div>
-
-        <button type="submit"
-                class="bg-blue-600 text-white px-4 py-2 rounded">
-
-            Update Item
-
-        </button>
-
-    </form>
-
-</body>
-</html>
+    </main>
+</x-app-layout>
