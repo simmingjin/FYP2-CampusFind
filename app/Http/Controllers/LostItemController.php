@@ -155,14 +155,19 @@ public function store(Request $request)
             ->store('lost_items', 'public');
     }
 
-    // Update database first.
+        // Update database first.
     $lostItem->update($data);
 
     // Delete old image after successful database update.
     if ($request->hasFile('image') && $oldImagePath) {
         Storage::disk('public')->delete($oldImagePath);
     }
-    }
+
+    // Redirect to Lost Item Details page.
+    return redirect()
+        ->route('lost-items.show', $lostItem->id)
+        ->with('success', 'Lost item updated successfully.');
+}
     /**
      * Remove the specified resource from storage.
      */

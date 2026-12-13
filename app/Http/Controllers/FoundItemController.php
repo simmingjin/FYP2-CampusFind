@@ -157,7 +157,12 @@ class FoundItemController extends Controller
         if ($request->hasFile('image') && $oldImagePath) {
             Storage::disk('public')->delete($oldImagePath);
         }
-        }
+
+        // Redirect to Found Item Details page.
+        return redirect()
+            ->route('found-items.show', $foundItem->id)
+            ->with('success', 'Found item updated successfully.');
+    }
     /**
      * Remove the specified resource from storage.
      */
