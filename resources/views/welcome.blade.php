@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -51,6 +50,27 @@
 
         </div>
     </nav>
+
+
+    <!-- User Manual Notice -->
+<div class="bg-green-50 border-b border-green-100">
+    <div class="max-w-7xl mx-auto px-6 py-3
+                flex flex-wrap items-center justify-center gap-2 text-center">
+
+        <span class="text-green-800 text-sm">
+            <strong>New to CampusFind?</strong>
+            Check out our User Manual for step-by-step instructions.
+        </span>
+
+        <a href="{{ asset('manuals/CampusFind_User_Manual.pdf') }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="text-green-700 font-semibold text-sm hover:underline">
+            View User Manual →
+        </a>
+
+    </div>
+</div>
 
 
     <!-- Hero Section -->
@@ -468,6 +488,39 @@
     </section>
 
 
+    <!-- User Manual Section -->
+<section class="py-12 px-6 bg-green-50">
+             <div class="max-w-4xl mx-auto text-center">
+
+        <div class="mb-4">
+            <span class="text-4xl">📖</span>
+        </div>
+
+        <h2 class="text-2xl font-bold text-green-900 mb-3">
+            Need Help Using CampusFind?
+        </h2>
+
+        <p class="text-gray-600 mb-6">
+            Follow our user manual to learn how to report lost and found
+            items, submit claims and verify item collection.
+        </p>
+
+        <a href="{{ asset('manuals/CampusFind_User_Manual.pdf') }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-7 py-3
+                  bg-green-700 text-white font-semibold rounded-lg
+                  hover:bg-green-800 transition">
+
+            <span>View User Manual</span>
+            <span>↗</span>
+
+        </a>
+
+    </div>
+</section>
+
+
     <!-- Footer -->
     <footer class="bg-gray-950 py-8 text-gray-300">
 
@@ -486,6 +539,7 @@
             <p class="text-sm text-gray-500">
                 © {{ date('Y') }} CampusFind. All rights reserved.
             </p>
+
 
         </div>
 
